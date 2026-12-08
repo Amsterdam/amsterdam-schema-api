@@ -5,14 +5,32 @@ from django.urls import reverse
 from django.utils.dateparse import parse_datetime
 
 
-def test_root_view(client):
-    response = client.get("/v1")
+@pytest.mark.parametrize("path", ["/", "/v1"])
+@pytest.mark.parametrize(
+    "accept",
+    ["application/json", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"],
+)
+def test_root_view(client, path, accept):
+    response = client.get(path, HTTP_ACCEPT=accept, follow=True)
     assert response.status_code == 200
+    assert response["Content-Type"] == "application/json"
+    assert response.json() == {
+        f"/{name}": f"http://testserver{reverse(f'{basename}-list')}"
+        for name, basename in [
+            ("datasets", "dataset"),
+            ("scopes", "scope"),
+            ("publishers", "publisher"),
+            ("profiles", "profile"),
+            ("changelog", "changelog"),
+        ]
+    }
 
 
-def test_root_view_redirect(client):
-    response = client.get("/", follow=True)
-    assert response.status_code == 200
+@pytest.mark.parametrize("view_name", ["api-root", "dataset-list"])
+def test_browsable_api_disabled(client, view_name):
+    response = client.get(reverse(view_name), HTTP_ACCEPT="text/html")
+    assert response.status_code == 406
+    assert response["Content-Type"] == "application/json"
 
 
 @pytest.mark.django_db
