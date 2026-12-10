@@ -17,7 +17,7 @@ Run docker compose:
 docker compose up
 ```
 
-Navigate to `localhost:8000`.
+Navigate to `localhost:8005`. PostgreSQL is available on host port `5405`.
 
 ### Using Local Python
 
