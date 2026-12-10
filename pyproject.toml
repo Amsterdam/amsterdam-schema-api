@@ -10,7 +10,7 @@ author_email = "datapunt@amsterdam.nl"
 
 dependencies = [
     "amsterdam-schema-tools[django]==9.14.3",
-    "azure-identity==1.27.0",
+    "azure-identity==1.27.1",
     "azure-monitor-opentelemetry==1.8.12",
     "django>=5.2.16,<6.0",
     "django-cors-headers==4.9.0",
@@ -18,7 +18,7 @@ dependencies = [
     "django-healthchecks==1.6.0",
     "djangorestframework==3.18.3",
     "drf_spectacular==0.30.0",
-    "jwcrypto==1.6.1",
+    "jwcrypto==1.6.3",
     "more-ds==0.0.6",
     "orjson==3.12.0",
     "python-json-logger==4.2.0",
@@ -39,10 +39,10 @@ dev = [
     "pur==7.4.0",
     "setuptools==84.2.1",
     "pre-commit==4.7.0",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     "django-extensions==4.1",
     "pytest-sugar==1.1.1",
-    "termcolor==3.3.0",
+    "termcolor==3.4.0",
     "django-debug-toolbar==8.0.0",
     "django-extensions==4.1",
 ]
