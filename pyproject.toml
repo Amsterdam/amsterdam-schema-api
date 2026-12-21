@@ -157,3 +157,4 @@ max-complexity = 10
 "**/migrations/*.py" = ["E501"]  # line too long
 "docs/_ext/djangodummy/settings.py" = ["S105"]  # allow hardcoded SECRET_KEY
 "src/tests/settings.py" = ["F405"]  # allow unknown variables via import from *
+"integration-tests/**/*.py" = ["S101"]  # allow asserts
