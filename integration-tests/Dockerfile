@@ -5,6 +5,7 @@ ENV UV_LINK_MODE=copy
 
 RUN apt update && apt install --no-install-recommends -y \
     build-essential \
+    libpq-dev \
     tree
 
 WORKDIR /app
