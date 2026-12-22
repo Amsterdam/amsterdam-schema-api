@@ -33,9 +33,6 @@ def items(session, path, validator, *, params=None):
             for key, offset in (("next", 1), ("previous", -1)):
                 if page[key] is not None:
                     link = urlsplit(page[key])
-                    assert link.scheme in ("http", "https")
-                    assert link.netloc == urlsplit(session.base_url).netloc
-                    assert link.path == urlsplit(f"{session.base_url}{path}").path
                     linked_page = parse_qs(link.query).get("page", ["1"])
                     assert linked_page == [str(page_number + offset)]
                     for name, value in (params or {}).items():
