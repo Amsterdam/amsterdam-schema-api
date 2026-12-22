@@ -9,16 +9,16 @@ author = "Team Data Diensten, van het Dataplatform onder de Directie Digitale Vo
 author_email = "datapunt@amsterdam.nl"
 
 dependencies = [
-    "amsterdam-schema-tools[django]==9.14.3",
-    "azure-identity==1.27.0",
-    "azure-monitor-opentelemetry==1.8.12",
+    "amsterdam-schema-tools[django]==9.14.10",
+    "azure-identity==1.27.1",
+    "azure-monitor-opentelemetry==1.8.13",
     "django>=5.2.16,<6.0",
     "django-cors-headers==4.9.0",
     "django-environ==0.14.0",
     "django-healthchecks==1.6.0",
     "djangorestframework==3.18.3",
     "drf_spectacular==0.30.0",
-    "jwcrypto==1.6.1",
+    "jwcrypto==1.6.4",
     "more-ds==0.0.6",
     "python-json-logger==4.2.0",
     "requests==2.34.2",
@@ -38,10 +38,10 @@ dev = [
     "pur==7.4.0",
     "setuptools==84.2.1",
     "pre-commit==4.7.0",
-    "ruff==0.17.5",
+    "ruff==0.17.8",
     "django-extensions==4.1",
     "pytest-sugar==1.1.1",
-    "termcolor==3.3.0",
+    "termcolor==3.4.0",
     "django-debug-toolbar==8.0.0",
     "django-extensions==4.1",
 ]
